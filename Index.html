@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عيد ميلاد سعيد 🎂</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow-x:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0d0d0d,#240046,#3c096c);
+    color:white;
+}
+
+/* زر البداية */
+.start-screen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0d0d0d,#240046,#3c096c);
+    z-index:999;
+}
+
+.start-screen button{
+    padding:15px 25px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#ffeb3b;
+    font-weight:bold;
+}
+
+/* إخفاء التصميم */
+.hidden{
+    display:none !important;
+}
+
+/* النجوم */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    top:0;
+    left:0;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* الكيكة */
+.main-container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+}
+
+.canvas{
+    position:relative;
+    width:250px;
+    height:350px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+.layer{
+    position:relative;
+    border-radius:15px;
+    opacity: 0; 
+    transform:translateY(-1000px);
+    animation:dropInLayer 0.8s forwards;
+}
+
+.layer-bottom{
+    width:220px;
+    height:80px;
+    background:#3e2723;
+    animation-delay:0.5s;
+}
+
+.layer-middle{
+    width:180px;
+    height:65px;
+    background:#5d4037;
+    animation-delay:1.2s;
+}
+
+.layer-top{
+    width:140px;
+    height:55px;
+    background:#7b1fa2;
+    animation-delay:1.8s;
+}
+
+@keyframes dropInLayer{
+    to{
+        opacity: 1;
+        transform:translateY(0);
+    }
+}
+
+/* الشموع */
+.candles-group{
+    position:absolute;
+    bottom:190px;
+    display:flex;
+    gap:12px;
+    opacity: 0; 
+    transform:translateY(-1000px);
+    animation:dropInCandles 1s forwards;
+    animation-delay:2.6s; 
+}
+
+@keyframes dropInCandles{
+    to{
+        opacity: 1;
+        transform:translateY(0);
+    }
+}
+
+.number{
+    font-size:60px;
+    font-weight:bold;
+    color:#ffeb3b;
+}
+
+.flame{
+    width:12px;
+    height:26px;
+    background:linear-gradient(#fff,#ff0,#f80,#f00);
+    border-radius:50%;
+    animation:flameMove 0.6s infinite alternate;
+}
+
+@keyframes flameMove{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+/* الرسالة الأولى */
+.message-box{
+    text-align:center;
+    margin-top:30px;
+    opacity:0;
+    animation:fadeIn 1.5s forwards;
+    animation-delay:3.8s; 
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+
+.message-box h1{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.message-box p{
+    font-size:20px;
+    line-height: 1.6;
+}
+
+#design {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    max-width: 90%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="start-screen" id="start">
+    <button onclick="startDesign()">🎁 اضغط هنا</button>
+</div>
+
+<div id="design" class="hidden">
+
+    <div class="stars" id="starsContainer"></div>
+
+    <div class="main-container">
+        <div class="canvas">
+            <div class="candles-group">
+                <div>
+                    <div class="flame"></div>
+                    <div class="number">0</div>
+                </div>
+                <div>
+                    <div class="flame"></div>
+                    <div class="number">2</div>
+                </div>
+            </div>
+            <div class="layer layer-top"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-bottom"></div>
+        </div>
+    </div>
+
+    <div class="message-box">
+        <h1>🎂 يومك المميز بدأ يا أسطورتي 🎂</h1>
+        <p>
+            كل عام وأنت بخير 🤍<br>
+            الله يحقق لك كل اللي تتمناه،<br>
+            ويكتب لك الخير والتوفيق والسعادة في كل خطوة ✨<br><br>
+            بس اسعى وراح تحصل ثمرة سعيك و تعبك <br>
+          
+                   <strong>ما في شيء مستحيل في ذي الدنيا</strong>
+          <p>قبل ما تقرأ الرسالة أبي أشوف ابتسامتك الحلوه مرسومة على وجهك الحلو🤍</p>
+        </p>
+
+        <button onclick="checkPassword()" 
+        style="
+        padding:12px 25px;
+        border:none;
+        border-radius:20px;
+        background:#ffffff22;
+        color:white;
+        font-size:18px;
+        cursor:pointer;
+        margin-top:25px;
+        transition: 0.3s;">
+        🔒 افتح الرسالة الخاصة
+        </button>
+
+        <div id="passwordBox" style="display:none; margin-top:20px;">
+            <input type="password" id="passwordInput" placeholder="اكتب كلمة السر"
+            style="
+            padding:12px;
+            border:none;
+            border-radius:12px;
+            font-size:16px;
+            text-align:center;
+            outline: none;">
+                
+            <button onclick="unlockMessage()"
+            style="
+            padding:12px 20px;
+            border:none;
+            border-radius:12px;
+            background:#a855f7;
+            color:white;
+            margin-right:10px;
+            cursor:pointer;
+            font-weight: bold;">
+            فتح
+            </button>
+        </div>
+
+        <div id="secretMessage"
+        style="
+        display:none;
+        margin-top:25px;
+        font-size:20px;
+        color:white;
+        line-height:1.8;
+        max-width: 650px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: right;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+        كل عام وأنت طيب❤️‍🩹🫂<br><br>
+        مستحيل أنسى ذكرياتي معك، وشكرًا على كل نصيحة قدمتها لي وساعدتني أكون إنسانة أفضل. في ذكريات بيننا كل ما تذكرتها أشتاق لها مرة.<br>
+        يارب تكون هالسنة أخف عليك وما تتعب فيها كثير، ويجيك فيها كل خير وتحقق كل اللي تتمناه. الله يوفقك بحياتك وشغلك ودراستك، ويكتب لك راحة البال ويفرج همك.<br><br>
+        اعتني بنفسك وتحداها على كل صعاب عشان توصل للقمة، الدنيا مب سهلة بس أنت مب هين بعد، لأنك قدها وقدود. لا تستهين بنفسك أبدًا، وطالما إنك تتعب وتحاول فما في شيء مستحيل، وتعبك أكيد بيجيب ثمرة شقاك 🤍<br><br>
+        
+        كل عام وأنت هايل✨<br>
+        كل عام وأنت أسودي🦁✨
+        </div>
+    </div>
+
+</div>
+
+<script>
+function startDesign() {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("design").classList.remove("hidden");
+    createStars();
+}
+
+function checkPassword() {
+    document.getElementById("passwordBox").style.display = "block";
+    setTimeout(() => {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }, 100);
+}
+
+function unlockMessage() {
+    var password = document.getElementById("passwordInput").value;
+    
+    // كلمة السر هي: أسودي
+    if(password === "أسودي") { 
+        document.getElementById("secretMessage").style.display = "block";
+        document.getElementById("passwordBox").style.display = "none"; 
+        setTimeout(() => {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }, 200);
+    } else {
+        alert("كلمة السر غلط 🤍");
+    }
+}
+
+function createStars() {
+    const container = document.getElementById('starsContainer');
+    for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(star);
+    }
+}
+</script>
+</body>
+</html>
